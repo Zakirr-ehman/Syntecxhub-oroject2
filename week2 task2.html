@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ Accordion</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#f3ecff;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+      padding:20px;
+    }
+
+    .faq-container{
+      width:100%;
+      max-width:700px;
+      background:white;
+      padding:25px;
+      border-radius:15px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .faq-container h1{
+      text-align:center;
+      color:#4c1d95;
+      margin-bottom:20px;
+    }
+
+    .faq-item{
+      border-bottom:1px solid #ddd;
+      padding:15px 0;
+    }
+
+    .faq-question{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      cursor:pointer;
+      font-size:18px;
+      font-weight:bold;
+      color:#333;
+    }
+
+    .faq-question span{
+      font-size:24px;
+      color:#6d28d9;
+    }
+
+    .faq-answer{
+      max-height:0;
+      overflow:hidden;
+      transition:max-height 0.4s ease;
+      color:#555;
+      line-height:1.6;
+      padding-right:20px;
+    }
+
+    .faq-answer p{
+      padding-top:10px;
+    }
+
+    .faq-item.active .faq-answer{
+      max-height:200px;
+    }
+
+    .faq-item.active .faq-question span{
+      transform:rotate(45deg);
+      transition:0.3s;
+    }
+
+    @media(max-width:600px){
+      .faq-question{
+        font-size:16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="faq-container">
+    <h1>FAQ Accordion</h1>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        What is HTML?
+        <span>+</span>
+      </div>
+
+      <div class="faq-answer">
+        <p>
+          HTML stands for HyperText Markup Language.
+          It is used to create webpages.
+        </p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        What is CSS?
+        <span>+</span>
+      </div>
+
+      <div class="faq-answer">
+        <p>
+          CSS is used to style webpages and make them attractive.
+        </p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        What is JavaScript?
+        <span>+</span>
+      </div>
+
+      <div class="faq-answer">
+        <p>
+          JavaScript adds functionality and interactivity to websites.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const faqItems = document.querySelectorAll(".faq-item");
+
+    faqItems.forEach(item => {
+      const question = item.querySelector(".faq-question");
+
+      question.addEventListener("click", () => {
+        item.classList.toggle("active");
+      });
+    });
+  </script>
+
+</body>
+</html>

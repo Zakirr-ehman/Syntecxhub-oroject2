@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modal Popup</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#f3ecff;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+    }
+
+    .open-btn{
+      padding:14px 28px;
+      border:none;
+      border-radius:10px;
+      background:#6d28d9;
+      color:white;
+      font-size:18px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .open-btn:hover{
+      background:#4c1d95;
+    }
+
+    /* Overlay */
+    .modal{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.5);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      opacity:0;
+      visibility:hidden;
+      transition:0.3s;
+    }
+
+    .modal.active{
+      opacity:1;
+      visibility:visible;
+    }
+
+    /* Popup Box */
+    .modal-content{
+      background:white;
+      width:90%;
+      max-width:400px;
+      padding:25px;
+      border-radius:15px;
+      text-align:center;
+      position:relative;
+      transform:scale(0.7);
+      transition:0.3s;
+    }
+
+    .modal.active .modal-content{
+      transform:scale(1);
+    }
+
+    .close-btn{
+      position:absolute;
+      top:10px;
+      right:15px;
+      font-size:24px;
+      cursor:pointer;
+      color:#555;
+    }
+
+    .modal-content h2{
+      color:#4c1d95;
+      margin-bottom:15px;
+    }
+
+    .modal-content p{
+      color:#555;
+      margin-bottom:20px;
+      line-height:1.5;
+    }
+
+    .modal-content input{
+      width:100%;
+      padding:12px;
+      margin-bottom:15px;
+      border:1px solid #ccc;
+      border-radius:8px;
+    }
+
+    .submit-btn{
+      width:100%;
+      padding:12px;
+      border:none;
+      background:#6d28d9;
+      color:white;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:16px;
+    }
+
+    .submit-btn:hover{
+      background:#4c1d95;
+    }
+  </style>
+</head>
+
+<body>
+
+  <button class="open-btn" id="openModal">
+    Open Popup
+  </button>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+
+    <div class="modal-content">
+      <span class="close-btn" id="closeModal">&times;</span>
+
+      <h2>Welcome</h2>
+
+      <p>
+        This is a simple modal popup window using HTML, CSS, and JavaScript.
+      </p>
+
+      <input type="text" placeholder="Enter your name">
+
+      <button class="submit-btn">
+        Submit
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    const modal = document.getElementById("modal");
+    const openBtn = document.getElementById("openModal");
+    const closeBtn = document.getElementById("closeModal");
+
+    // Open Modal
+    openBtn.addEventListener("click", () => {
+      modal.classList.add("active");
+    });
+
+    // Close Modal
+    closeBtn.addEventListener("click", () => {
+      modal.classList.remove("active");
+    });
+
+    // Close when clicking outside
+    window.addEventListener("click", (e) => {
+      if(e.target === modal){
+        modal.classList.remove("active");
+      }
+    });
+  </script>
+
+</body>
+</html>
